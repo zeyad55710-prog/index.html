@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اسم المطعم | اطلب أونلاين</title>
+    <!-- مكتبات موثوقة: Bootstrap 5 RTL + Bootstrap Icons + خط Cairo -->
+    <link rel="stylesheet" href="https://jsdelivr.net">
+    <link rel="stylesheet" href="https://jsdelivr.net">
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <style>
+        :root {
+            --brand-red: #dc2626;
+            --brand-dark: #111827;
+            --brand-gold: #f59e0b;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8f9fa;
+            padding-bottom: 90px;
+        }
+        /* الهيدر */
+        .hero-banner {
+            background: linear-gradient(rgba(17, 24, 39, 0.85), rgba(17, 24, 39, 0.92)),
+                        url('https://unsplash.com') center/cover;
+            color: #fff;
+            padding: 60px 0 45px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+        }
+        /* شريط الأقسام */
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .nav-pills .nav-link {
+            color: var(--brand-dark);
+            font-weight: 700;
+            border-radius: 50px;
+            padding: 8px 20px;
+            margin-left: 8px;
+            background-color: #f3f4f6;
+        }
+        .nav-pills .nav-link.active, .nav-pills .nav-link:hover {
+            background-color: var(--brand-red);
+            color: #fff;
+        }
+        /* كروت الطعام */
+        .food-card {
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            height: 100%;
+        }
+        .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .food-img {
+            height: 190px;
+            object-fit: cover;
+        }
+        .offer-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background-color: var(--brand-gold);
+            color: var(--brand-dark);
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+        }
+        .price-tag {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--brand-red);
+        }
+        /* شريط السلة السفلي */
+        .bottom-cart-bar {
+            position: fixed;
+            bottom: 15px;
+            left: 15px;
+            right: 15px;
+            max-width: 960px;
+            margin: 0 auto;
+            background-color: var(--brand-dark);
+            color: #fff;
+            border-radius: 16px;
+            padding: 14px 20px;
+            z-index: 1030;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر الرئيسي -->
+    <header class="hero-banner text-center">
+        <div class="container">
+            <span class="badge bg-success bg-opacity-25 text-success border border-success rounded-pill px-3 py-2 mb-3">
+                <i class="bi bi-circle-fill me-1" style="font-size: 0.6rem;"></i> مفتوح الآن لاستقبال الطلبات
+            </span>
+            <h1 class="fw-bolder display-5 mb-2">مطعم [اسم المطعم هنا]</h1>
+            <p class="text-light opacity-75 mx-auto mb-4" style="max-width: 550px;">
+                اطلب وجباتك المفضلة أونلاين مباشرة من المنيو الرسمي.. توصيل سريع لحد باب البيت والدفع عند الاستلام
+            </p>
+            <a id="directWaBtn" href="#" target="_blank" class="btn btn-success rounded-pill fw-bold px-4 py-2 shadow">
+                <i class="bi bi-whatsapp me-1"></i> تواصل مباشر عبر واتساب
+            </a>
+        </div>
+    </header>
+
+    <!-- شريط الأقسام -->
+    <div class="sticky-nav py-3 shadow-sm">
+        <div class="container">
+            <ul class="nav nav-pills flex-nowrap overflow-auto pb-1" style="scrollbar-width: none;">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#offers-sec">🔥 عروض لفترة محدودة</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#food-sec">🍽️ قسم المأكولات</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#drinks-sec">🥤 قسم المشروبات</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- محتوى المنيو -->
+    <main class="container my-4">
+        
+        <!-- 1. قسم عروض لفترة محدودة -->
+        <section id="offers-sec" class="pt-3 mb-5">
+            <h2 class="fw-bold mb-4"><i class="bi bi-fire text-danger me-2"></i>عروض لفترة محدودة</h2>
+            <div class="row g-4" id="offers-grid"></div>
+        </section>
+
+        <!-- 2. قسم المأكولات -->
+        <section id="food-sec" class="pt-3 mb-5">
+            <h2 class="fw-bold mb-4"><i class="bi bi-egg-fried text-danger me-2"></i>قسم المأكولات</h2>
+            <div class="row g-4" id="food-grid"></div>
+        </section>
+
+        <!-- 3. قسم المشروبات -->
+        <section id="drinks-sec" class="pt-3 mb-5">
+            <h2 class="fw-bold mb-4"><i class="bi bi-cup-straw text-danger me-2"></i>قسم المشروبات</h2>
+            <div class="row g-4" id="drinks-grid"></div>
+        </section>
+
+    </main>
+
+    <!-- شريط السلة السفلي -->
+    <div class="bottom-cart-bar d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-3">
+            <span class="badge bg-danger fs-6 rounded-3 px-3 py-2" id="cart-count">0</span>
+            <div>
+                <div class="small text-secondary">سلة الطلبات</div>
+                <div class="fw-bold text-warning">الإجمالي: <span id="cart-total">###</span> ج.م</div>
+            </div>
+        </div>
+        <button class="btn btn-success fw-bold px-4 py-2 rounded-3" data-bs-toggle="modal" data-bs-target="#checkoutModal" onclick="renderCheckout()">
+            إتمام الطلب <i class="bi bi-cart-check ms-1"></i>
+        </button>
+    </div>
+
+    <!-- نافذة السلة وإدخال البيانات (Bootstrap Offcanvas/Modal) -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content rounded-4 border-0">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-bag-check text-danger me-2"></i>مراجعة الطلب وإتمام الشراء</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    
+                    <!-- 1. مراجعة الأصناف -->
+                    <h6 class="fw-bold text-danger mb-2">1️⃣ الأصناف المختارة في السلة:</h6>
+                    <div id="checkout-items-list" class="mb-3 border rounded-3 p-2 bg-light"></div>
+
+                    <!-- 2. طريقة الاستلام -->
+                    <h6 class="fw-bold text-danger mb-2">2️⃣ طريقة الاستلام:</h6>
+                    <div class="btn-group w-100 mb-3" role="group">
+                        <input type="radio" class="btn-check" name="orderType" id="typeDelivery" value="توصيل للمنزل 🛵" checked onchange="toggleAddress(true)">
+                        <label class="btn btn-outline-danger fw-bold" for="typeDelivery">🛵 توصيل للمنزل</label>
+
+                        <input type="radio" class="btn-check" name="orderType" id="typePickup" value="استلام من الفرع 🏪" onchange="toggleAddress(false)">
+                        <label class="btn btn-outline-danger fw-bold" for="typePickup">🏪 استلام من الفرع</label>
+                    </div>
+
+                    <!-- 3. طريقة الدفع -->
+                    <h6 class="fw-bold text-danger mb-2">3️⃣ طريقة الدفع:</h6>
+                    <div class="btn-group w-100 mb-3" role="group">
+                        <input type="radio" class="btn-check" name="paymentMethod" id="payCash" value="الدفع نقداً عند التوصيل 💵" checked>
+                        <label class="btn btn-outline-dark fw-bold" for="payCash">💵 الدفع عند التوصيل</label>
+
+                        <input type="radio" class="btn-check" name="paymentMethod" id="payVisa" value="الدفع بالفيزا عند الاستلام 💳">
+                        <label class="btn btn-outline-dark fw-bold" for="payVisa">💳 فيزا عند الاستلام</label>
+                    </div>
+
+                    <!-- 4. بيانات العميل -->
+                    <h6 class="fw-bold text-danger mb-2">4️⃣ بيانات التوصيل والتواصل:</h6>
+                    <div class="mb-2">
+                        <label class="form-label small fw-bold">الاسم بالكامل *</label>
+                        <input type="text" id="custName" class="form-control" placeholder="اكتب اسمك هنا">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-bold">رقم الموبايل (واتساب / اتصال) *</label>
+                        <input type="tel" id="custPhone" class="form-control" placeholder="010xxxxxxxx">
+                    </div>
+                    <div class="mb-2" id="addressWrapper">
+                        <label class="form-label small fw-bold">عنوان التوصيل بالتفصيل *</label>
